@@ -1,6 +1,8 @@
 # Recipe Explorer: FTB Presents Direwolf20 1.21
 
-Open `index.html` in any browser. It works straight from disk; no server is needed.
+**Live site: https://guitarmusashi616.github.io/direwolf20-recipe-explorer/**
+
+Or open `index.html` locally in any browser (it works straight from disk), or run `python serve.py` to host it on your network.
 
 ## What's in it
 - **24,378 recipes** across **387 recipe types**, for **22,960 items, fluids and chemicals**. They come from every mod jar (including nested jars), NeoForge, vanilla 1.21.1 and the pack's KubeJS data/scripts. Recipe conditions (`mod_loaded`, `tag_empty`, …) are evaluated, and the KubeJS removals, additions and input replacements are applied.
