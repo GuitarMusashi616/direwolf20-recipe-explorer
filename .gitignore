@@ -1,0 +1,4 @@
+# build caches (raw.pickle is ~95 MB)
+build/
+__pycache__/
+*.pyc

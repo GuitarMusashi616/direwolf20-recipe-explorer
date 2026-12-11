@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe Explorer — FTB Presents Direwolf20 1.21</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><b>Recipe Explorer</b><span id="packinfo"></span></div>
+  <div class="searchwrap">
+    <input id="q" type="search" placeholder="Search items & recipes…  (@mod  #tag  $type  -exclude)" autocomplete="off" spellcheck="false">
+    <select id="qin" title="Which part of a recipe the search matches">
+      <option value="out">in outputs</option>
+      <option value="in">in ingredients</option>
+      <option value="any">anywhere</option>
+    </select>
+  </div>
+  <div class="filters">
+    <select id="fmod" title="Filter by mod"><option value="-1">All mods</option></select>
+    <select id="ftype" title="Filter by recipe type / catalyst"><option value="-1">All recipe types</option></select>
+    <select id="sort" title="Sort">
+      <option value="name">Sort: name</option>
+      <option value="depth">Sort: difficulty (total crafting depth)</option>
+      <option value="depthd">Sort: difficulty, hardest first</option>
+      <option value="sdepth">Sort: same-mod prerequisite depth</option>
+      <option value="sdepthd">Sort: same-mod depth, hardest first</option>
+      <option value="ings">Sort: ingredient count</option>
+      <option value="mod">Sort: mod</option>
+    </select>
+  </div>
+  <button id="helpbtn" title="Keyboard shortcuts">?</button>
+</header>
+
+<main>
+  <section id="view">
+    <div id="viewhead"></div>
+    <div id="tabs"></div>
+    <div id="list"></div>
+    <div id="sentinel"></div>
+  </section>
+  <aside id="panel">
+    <div id="panelhead"><span id="itemcount"></span><label><input type="checkbox" id="onlyrec"> only craftable</label></div>
+    <div id="grid"><div id="gridinner"></div></div>
+  </aside>
+</main>
+
+<div id="tip" hidden></div>
+<div id="modal" hidden><div id="modalbox"><button id="modalclose" title="Close (Esc)">✕</button><div id="modalbody"></div></div></div>
+<div id="help" hidden>
+  <div class="helpbox">
+    <h3>Shortcuts</h3>
+    <table>
+      <tr><td><kbd>R</kbd></td><td>while hovering an item or recipe: show how to craft it</td></tr>
+      <tr><td><kbd>U</kbd></td><td>while hovering an item or recipe: show what it's used for</td></tr>
+      <tr><td><kbd>E</kbd></td><td>while hovering a recipe: open the expanded crafting-tree view</td></tr>
+      <tr><td>Left / right click item</td><td>recipes / uses (same as R / U)</td></tr>
+      <tr><td><kbd>Backspace</kbd> / <kbd>Alt</kbd>+<kbd>←</kbd></td><td>go back</td></tr>
+      <tr><td><kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>focus search</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>close popups / clear search</td></tr>
+    </table>
+    <h3>Search syntax</h3>
+    <table>
+      <tr><td><code>iron plate</code></td><td>all words must match the name or id</td></tr>
+      <tr><td><code>@mekanism</code></td><td>items/recipes from a mod (name or id)</td></tr>
+      <tr><td><code>#c:ingots</code></td><td>items in a tag (prefix match)</td></tr>
+      <tr><td><code>$crusher</code></td><td>recipes of a type/machine</td></tr>
+      <tr><td><code>-slab</code></td><td>exclude a word</td></tr>
+    </table>
+    <h3>Difficulty</h3>
+    <p><b>Depth</b> = how many crafting steps the cheapest chain needs, counting from raw materials (things with no recipe).
+    <b>Same-mod depth</b> only counts prerequisite items from the same mod as the result, i.e. how deep that mod's own progression goes.</p>
+    <p class="dim">Data is read from the mod jars, NeoForge, vanilla and the pack's KubeJS scripts. Recipes that mods generate purely in code at runtime are not included.</p>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
